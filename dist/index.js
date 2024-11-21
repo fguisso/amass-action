@@ -5633,19 +5633,19 @@ var tool_cache = __nccwpck_require__(784);
 
 
 
-const ROOT_URL = "https://github.com/OWASP/Amass/releases/download";
+const ROOT_URL = "https://github.com/owasp-amass/amass/releases/download";
 
 function getPackage() {
     switch (external_os_default().type()) {
         case 'Windows_NT':
-            return `/amass_windows_amd64`;
+            return `/amass_Windows_amd64`;
         case 'Darwin':
-            return `/amass_darwin_amd64`;
+            return `/amass_Darwin_amd64`;
 		case 'Freebsd':
-            return `/amass_freebsd_amd64`;
+            return `/amass_Freebsd_amd64`;
         case 'Linux':
         default:
-            return `/amass_linux_amd64`;
+            return `/amass_Linux_amd64`;
     }
 }
 
@@ -5654,7 +5654,7 @@ async function getLatestInfo() {
 		let data = [];
 		external_https_default().get({
 			hostname: 'api.github.com',
-			path: '/repos/OWASP/Amass/releases/latest',
+			path: '/repos/owasp-amass/amass/releases/latest',
 			headers: { 'User-Agent': 'Github Actions' }
 		}, res => {
 			res.on('data', chunk => data.push(chunk));
@@ -5700,6 +5700,9 @@ async function downloadAndInstall(version) {
 
 
 const domains = core.getInput('domains', { required: true });
+const timeout = core.getInput('timeout', { required: false });
+const dnsfile = core.getInput('dnsfile', { required: false });
+const dnsqps = core.getInput('dnsqps', { required: false });
 const passive = core.getBooleanInput('passive', { required: false });
 const brute = core.getBooleanInput('brute', { required: false });
 const output = core.getInput('output', { required: false });
@@ -5725,7 +5728,10 @@ async function run() {
 
         // Setting up params
         params.push(`-d=${domains}`);
-        if (passive) params.push('-passive');
+	if (timeout) params.push(`-timeout=${timeout}`);
+        if (dnsfile) params.push(`-rf=${dnsfile}`);
+	if (dnsqps) params.push(`-dns-qps=${dnsqps}`);
+	if (passive) params.push('-passive');
         if (brute) params.push('-brute');
         params.push(`-o=${output ? output : 'amass.txt'}`);
 
