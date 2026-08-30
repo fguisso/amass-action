@@ -1,3 +1,5 @@
+
+
 # amass-action
 In-depth Attack Surface Mapping and Asset Discovery for Github Actions
 
@@ -50,6 +52,6 @@ jobs:
 | Key               | Description                                         | Required |
 | ----------------- | ------------------------------------------------------------------------------ | -------- |
 | `domains`         | Domain names separated by commas (can be used multiple times)                  | true     |
-| `passive`         | Disable DNS resolution of names and dependent features                         | fasle    |
-| `brute`           | Execute brute forcing after searches                                           | fasle    |
-| `output`          | Path to the text file containing terminal stdout/stderr (default: amass.txt)   | fasle    |
+| `passive`         | Disable DNS resolution of names and dependent features                         | false    |
+| `brute`           | Execute brute forcing after searches                                           | false    |
+| `output`          | Path to the text file containing terminal stdout/stderr (default: amass.txt)   | false    |
